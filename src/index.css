@@ -1,0 +1,118 @@
+:root {
+  --text: #1f2933;
+  --text-h: #102a43;
+  --bg: #f7f7f5;
+  --border: #cbd2d9;
+  --code-bg: #fff;
+  --sans: system-ui, 'Segoe UI', Roboto, sans-serif;
+  color-scheme: light dark;
+  font: 18px/1.5 var(--sans);
+  color: var(--text);
+  background: var(--bg);
+  text-rendering: optimizeLegibility;
+}
+
+@media (prefers-color-scheme: dark) {
+  :root {
+    --text: #e4e7eb;
+    --text-h: #f5f7fa;
+    --bg: #1f2933;
+    --border: #52606d;
+    --code-bg: #323f4b;
+  }
+}
+
+@media (prefers-contrast: more) {
+  :root {
+    --text: #000;
+    --text-h: #000;
+    --bg: #fff;
+    --border: #000;
+    --code-bg: #fff;
+    color-scheme: light;
+  }
+}
+
+:root[data-contrast='high'] {
+  --text: #000;
+  --text-h: #000;
+  --bg: #fff;
+  --border: #000;
+  --code-bg: #fff;
+  color-scheme: light;
+}
+
+body {
+  margin: 0;
+}
+
+#root {
+  min-height: 100svh;
+}
+
+h1,
+h2 {
+  color: var(--text-h);
+  font-weight: 650;
+  line-height: 1.2;
+}
+
+h1 {
+  margin: 0 0 0.75rem;
+  font-size: 2.25rem;
+}
+
+h2 {
+  margin: 2rem 0 0.75rem;
+  font-size: 1.25rem;
+}
+
+p {
+  margin: 0;
+  max-width: 40rem;
+}
+
+.scaffold {
+  max-width: 42rem;
+  margin: 0 auto;
+  padding: 2.5rem 1.25rem 4rem;
+}
+
+.scaffold ul {
+  margin: 0;
+  padding-left: 1.25rem;
+}
+
+.scaffold li {
+  margin: 0.35rem 0;
+}
+
+.skip-link {
+  position: absolute;
+  left: 1rem;
+  top: -3rem;
+  background: #000;
+  color: #fff;
+  padding: 0.5rem 0.75rem;
+}
+
+.skip-link:focus {
+  top: 1rem;
+}
+
+:focus-visible {
+  outline: 3px solid #000;
+  outline-offset: 2px;
+}
+
+.visually-hidden {
+  position: absolute;
+  width: 1px;
+  height: 1px;
+  padding: 0;
+  margin: -1px;
+  overflow: hidden;
+  clip: rect(0, 0, 0, 0);
+  white-space: nowrap;
+  border: 0;
+}

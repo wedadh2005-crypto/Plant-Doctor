@@ -1,0 +1,37 @@
+:root{color-scheme:light;background:#eaf3e6;color:#205b3a;font:16px system-ui,sans-serif}body{margin:0}.phone{position:relative;width:min(100%,390px);margin:auto;aspect-ratio:780/1688;background:#eaf3e6}.reference{display:block;width:100%;height:100%}.hit,.field,.photo{position:absolute;box-sizing:border-box;margin:0}.hit{border:0;background:transparent;color:transparent;cursor:pointer;border-radius:8px;font:inherit}.hit:focus-visible{outline:3px solid #205b3a;outline-offset:1px}.hit.chosen{background:#205b3a;color:white;font-size:12px}.field{border:1px solid #8dbf87;background:#fff;color:#205b3a;border-radius:9px;padding:0 8px;font:inherit;font-size:13px}.field::placeholder{color:#37654d;opacity:1}.photo{opacity:0;cursor:pointer}.photo:focus-visible{opacity:1;background:white}.notice,.saved{position:absolute;left:6%;right:6%;top:72%;padding:12px;background:white;border:1px solid #205b3a;border-radius:10px;box-shadow:0 3px 12px #0002;font-size:14px}.notice button,.saved button,.extra{background:#205b3a;color:white;border:0;border-radius:6px;padding:8px;cursor:pointer}.extra{display:block;margin:8px auto}.saved{top:76%;padding:4px}.saved button{margin:2px}:root[data-contrast=high] .hit{color:#000;background:#fff;border:2px solid #000}:root[data-contrast=high] .field{border:2px solid #000;color:#000}
+
+.adaptive-help .field,.adaptive-help .hit{outline:2px solid #8b6b4a;outline-offset:1px}.adaptive-help .field[aria-invalid=true]{outline:3px solid #b42318}.contrast-reset{display:block;margin:8px auto;background:#fff;color:#000;border:2px solid #000;padding:8px;border-radius:6px;cursor:pointer}:root[data-contrast=high] .notice{background:white;color:black;border:2px solid black}
+
+/* Phase 4: native forms, single borders, readable labels, inline feedback. */
+.phone.phase4{aspect-ratio:auto;min-height:0;background:#eaf3e6;color:#205b3a;direction:ltr;isolation:isolate;color-scheme:light;padding-bottom:12px}
+.p4-heading{position:relative;overflow:hidden;width:100%}
+.p4-heading-1{aspect-ratio:780/850}.p4-heading-4,.p4-heading-6{aspect-ratio:780/310}
+.p4-heading img{display:block;width:100%;height:auto}
+.p4-form{display:flex;flex-direction:column;gap:8px;padding:0 6% 12px;box-sizing:border-box;font:14px/1.45 system-ui,sans-serif;color:#205b3a}
+.p4-form label,.p4-form legend,.p4-form strong{font-weight:650;color:#205b3a}
+.p4-form label:not(.p4-photo){display:block;margin-top:5px}
+.p4-form small{font-size:12px;font-weight:400}
+.p4-form input:not([type=file]){display:block;width:100%;min-width:0;height:44px;box-sizing:border-box;border:1.5px solid #66886e;border-radius:10px;padding:8px 11px;background:#fff;color:#205b3a;font:16px/1.2 system-ui,sans-serif;text-align:left;direction:ltr;color-scheme:light}
+.p4-form input::placeholder{color:#37654d;opacity:1}
+.p4-form input[aria-invalid=true]{border:2px solid #b42318}
+.p4-form button,.p4-nav button{font:inherit;font-weight:650;cursor:pointer;box-sizing:border-box;min-height:44px;border-radius:10px}
+.p4-form button:focus-visible,.p4-form input:focus-visible,.p4-nav button:focus-visible,.p4-photo:focus-within{outline:3px solid #8b6b4a;outline-offset:2px}
+.p4-primary{background:#205b3a;color:white;border:1px solid #205b3a;width:100%;padding:10px 12px;margin-top:6px}
+.p4-primary:disabled{opacity:.75;cursor:wait}
+.p4-secondary{background:white;color:#205b3a;border:1.5px solid #205b3a;width:100%;padding:8px 10px}
+.p4-text-button{background:transparent;color:#205b3a;border:0;text-align:left;padding:3px 0;text-decoration:underline;text-underline-offset:3px}
+.p4-login-options,.p4-card-row{display:flex;gap:10px;justify-content:space-between;align-items:center}
+.p4-login-options span,.p4-note{color:#37654d;font-size:12px}
+.p4-actions{display:grid;gap:9px;margin-top:15px}
+.p4-tip,.p4-reminder-card,.p4-photo{background:white;border:1px solid #8dbf87;border-radius:12px;padding:12px;box-sizing:border-box}
+.p4-tip p,.p4-card-row p{margin:4px 0 0;font-size:13px;color:#37654d}
+.p4-photo{position:relative;display:flex;gap:12px;align-items:center;border-style:dashed;min-height:70px;overflow:hidden;cursor:pointer}
+.p4-photo input{position:absolute;inset:0;opacity:0;cursor:pointer;width:100%}.p4-photo small{display:block;overflow-wrap:anywhere}.p4-photo-icon{font-size:24px}
+.p4-options{padding:0;border:0;margin:4px 0;display:flex;gap:8px}.p4-options legend{margin-bottom:6px}.p4-options button{background:white;color:#205b3a;border:1px solid #66886e;padding:6px 11px}.p4-options button[aria-pressed=true]{background:#205b3a;color:white;border-color:#205b3a}
+.p4-required,.p4-error{color:#9c2018}.p4-error{font-size:12px;font-weight:600;display:block;line-height:1.3}
+.p4-two{display:grid;grid-template-columns:1fr 1fr;gap:12px}.p4-two>div{min-width:0}.p4-two input{margin-top:7px}.p4-form h2{font:650 16px/1.3 system-ui,sans-serif;color:#205b3a;margin:10px 0 0}
+.p4-reminder-card .p4-secondary{margin-top:12px}.p4-reminder-card strong{overflow-wrap:anywhere}.p4-confirm{background:#dcebd7;border:1px solid #66886e;border-radius:8px;padding:9px;font-size:13px}
+.p4-nav{display:flex;justify-content:space-around;background:white;padding:6px 4px}.p4-nav button{display:flex;flex-direction:column;align-items:center;justify-content:center;background:transparent;color:#205b3a;border:0;padding:6px;flex:1;font-size:13px;font-weight:400}.p4-nav button[aria-current=page]{font-weight:750}.p4-nav span{font-size:20px;line-height:1}
+.phone.phase4 .p4-notice{position:static;margin:0 6% 8px;box-shadow:none;background:#fff;color:#205b3a;border:1px solid #66886e}.p4-notice button{min-height:36px;margin-top:6px}.phone.phase4 .p4-notice p{font-size:13px}
+.phone.phase4 .contrast-reset{position:static}.phone.phase4.adaptive-help .p4-form input,.phone.phase4.adaptive-help .p4-primary{outline:2px solid #8b6b4a;outline-offset:1px}
+:root[data-contrast=high] .phase4 .p4-form input,:root[data-contrast=high] .phase4 .p4-secondary{background:#fff;color:#000;border:2px solid #000}:root[data-contrast=high] .phase4 .p4-form label,:root[data-contrast=high] .phase4 .p4-note,:root[data-contrast=high] .phase4 .p4-tip p{color:#000}:root[data-contrast=high] .phase4 .p4-primary{background:#000;color:#fff;border-color:#000}
