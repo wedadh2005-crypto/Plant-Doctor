@@ -1,0 +1,30 @@
+import {Window} from 'happy-dom';
+import {readFileSync,readdirSync} from 'node:fs';
+import assert from 'node:assert/strict';
+const bundle=readdirSync('/tmp/plant-test-dist/assets').find(n=>n.endsWith('.js'));
+const source=readFileSync('/tmp/plant-test-dist/assets/'+bundle,'utf8').replaceAll('import.meta.url',JSON.stringify('http://localhost/assets/'+bundle));
+function setup(url='http://localhost/'){
+ const w=new Window({url,settings:{disableJavaScriptFileLoading:true,disableCSSFileLoading:true}});
+ w.document.body.innerHTML='<div id="root"></div>';w.eval(source);return w;
+}
+const w=setup(),doc=w.document;
+const delay=()=>new Promise(r=>setTimeout(r,80));
+const find=txt=>[...doc.querySelectorAll('button')].find(b=>b.textContent.trim()===txt&&!b.closest('dialog:not([open])'));
+const click=async txt=>{const b=find(txt);assert.ok(b,'button not found '+txt+' / '+doc.body.textContent.slice(-300));b.click();await delay()};
+const has=txt=>assert.ok(doc.body.textContent.includes(txt),'missing '+txt);
+const input=async(id,value)=>{const el=doc.querySelector(id);const setter=Object.getOwnPropertyDescriptor(w.HTMLInputElement.prototype,'value').set;setter.call(el,value);el.dispatchEvent(new w.Event('input',{bubbles:true}));await delay()};
+await delay();await click('Log in');has('Welcome to Plant Doctor!');await click('Open my garden');has('My saved plants (0)');
+await click('+ Add plant');await click('✓ Save plant');has('Enter a plant name.');
+await input('#plant-name','Test Fern');await input('#plant-type','Fern');await click('Low');await input('#watering-check','Every 7 days');
+await click('✓ Save plant');has('Plant added successfully!');has('My saved plants (1)');assert.equal(JSON.parse(w.localStorage.getItem('pd-test-plants')).length,1);
+await click('Delete plant');assert.ok(doc.querySelector('dialog').open);await click('Cancel');assert.equal(doc.querySelector('dialog').open,false);has('My saved plants (1)');
+w.sessionStorage.setItem('pd-test-delete-fail','1');await click('Delete plant');await click('Delete');has('Could not delete this plant.');await click('Cancel');w.sessionStorage.removeItem('pd-test-delete-fail');
+await click('Delete plant');await click('Delete');has('Plant deleted successfully.');has('My saved plants (0)');assert.equal(JSON.parse(w.localStorage.getItem('pd-test-plants')).length,0);
+await click('Personalized suggestions');await click('Get personalized suggestions');has('Select one option in each group.');
+for(const choice of ['Low','5 min / week','New grower'])await click(choice);
+await click('Get personalized suggestions');const low=[...doc.querySelectorAll('.final-card h2')].map(x=>x.textContent);assert.ok(low.length);
+await click('Adjust my answers');for(const choice of ['Sunny','15 min / week'])await click(choice);await click('Get personalized suggestions');const sunny=[...doc.querySelectorAll('.final-card h2')].map(x=>x.textContent);assert.ok(sunny.length);assert.notDeepEqual(low,sunny);
+assert.equal(JSON.parse(w.localStorage.getItem('plant-doctor-preferences-v1:fixture-user')).light,'Sunny');
+console.log('PASS: welcome, add validation, save, cancel, delete failure, confirm delete, context-dependent recommendations and saved preferences (mock storage)');
+const dash=setup('http://localhost/?dashboard=1');await delay();assert.ok(dash.document.body.textContent.includes('Live · Firestore connected'));assert.equal(dash.document.querySelectorAll('.threshold-table tbody tr').length,8);assert.ok([...dash.document.querySelectorAll('.threshold-table tbody .monitor-badge')].every(e=>e.textContent==='No data'));console.log('PASS: dashboard renders all eight criteria and marks missing data as No data (mock storage)');
+w.close();dash.close();process.exit(0);

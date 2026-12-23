@@ -1,0 +1,52 @@
+/* Final refinements: actual interactive components for the garden and matching flows. */
+.phone.phase4.final-native{width:min(100%,420px);min-height:100svh;display:flex;flex-direction:column;padding-bottom:0}
+.final-shell{padding:18px 6% 24px;display:flex;flex:1;flex-direction:column;gap:15px}
+.final-top{display:flex;align-items:center;gap:10px;justify-content:space-between;font-size:12px;font-weight:700;letter-spacing:.12em;color:#205b3a}
+.final-top button{border:1px solid #779a7b;background:white;color:#205b3a;border-radius:9px;min-height:44px;padding:8px 12px;cursor:pointer;font:inherit;letter-spacing:0}
+.final-title h1{color:#205b3a;font-size:26px;margin:0 0 5px;line-height:1.15}
+.final-title p,.final-muted{font-size:13px;line-height:1.5;color:#456650}
+.final-card{border:1px solid #a1bc9d;border-radius:15px;background:#fff;padding:14px;display:flex;flex-direction:column;gap:8px;box-shadow:0 2px 6px #24412a09}
+.final-card h2,.final-shell h2{font-size:16px;margin:0;color:#205b3a}
+.final-card p{font-size:13px;color:#456650;line-height:1.5;overflow-wrap:anywhere}
+.final-card strong{color:#205b3a;overflow-wrap:anywhere}
+.final-shell button,.final-modal button{min-height:44px;border-radius:10px;padding:9px 13px;cursor:pointer;font:600 14px/1.3 system-ui;text-align:center}
+.final-primary{background:#205b3a!important;color:#fff!important;border:2px solid #205b3a!important;box-shadow:0 3px 0 #153d28}
+.final-primary:active{transform:translateY(1px);box-shadow:none}
+.final-secondary{background:white;border:1px solid #66886e;color:#205b3a}
+.final-secondary:hover{background:#f5faf3}
+.final-primary:focus-visible,.final-secondary:focus-visible,.final-choice:focus-visible,.hit:focus-visible,.p4-primary:focus-visible{outline:3px solid #a77b42!important;outline-offset:3px}
+.final-grid{display:grid;grid-template-columns:1fr 1fr;gap:10px}
+.final-grid button{display:flex;flex-direction:column;align-items:flex-start;justify-content:center;gap:5px;min-height:103px;background:white;border:1px solid #8ba88b;color:#205b3a;text-align:left;padding:12px;box-shadow:0 2px 4px #24412a09}
+.final-grid button strong{font-size:15px}.final-grid button span{font-size:12px;font-weight:400;color:#456650}
+.final-grid svg{width:24px;height:24px}
+.final-hero{aspect-ratio:684/290;border-radius:15px;background-image:url('./assets/screen2.png');background-size:114% auto;background-position:center 23%;background-repeat:no-repeat;border:1px solid #b7cbb1}
+.final-welcome{border-left:4px solid #205b3a;background:#fff;padding:11px 12px;border-radius:9px;font-size:14px;color:#205b3a;line-height:1.45}
+.final-list{display:grid;gap:10px}
+.final-list .final-card{gap:5px}
+.final-row{display:flex;gap:8px;align-items:flex-start;justify-content:space-between}
+.final-row>div{min-width:0;flex:1}
+.final-row button{flex-shrink:0}
+.final-delete{border:1px solid #a12d2d;background:#fff;color:#a12d2d}
+.final-delete:hover{background:#fff4f2}
+.final-modal{border:1px solid #799b7c;border-radius:15px;max-width:min(330px,calc(100% - 36px));padding:20px;box-sizing:border-box;background:#fff;color:#205b3a}
+.final-modal::backdrop{background:#18352288}
+.final-modal h2{font-size:19px;color:#205b3a;margin:0 0 10px}
+.final-modal p{font-size:14px;color:#345a45;margin-bottom:16px;overflow-wrap:anywhere}
+.final-modal .final-row{justify-content:flex-end}
+.final-modal .final-delete{background:#a12d2d;color:white}
+.final-choice-group{display:flex;gap:8px;flex-wrap:wrap;border:0;padding:0;margin:0}
+.final-choice-group legend{color:#205b3a;font-weight:700;margin-bottom:8px;font-size:14px}
+.final-choice{background:#fff;color:#205b3a;border:1px solid #66886e;flex:1;min-width:80px}
+.final-choice[aria-pressed=true]{background:#205b3a;border-color:#205b3a;color:white}
+.final-results-list{padding:0 0 0 17px;margin:2px 0;font-size:13px;line-height:1.55;color:#345a45}
+.final-tag{font-size:12px;font-weight:650;color:#205b3a;background:#eaf3e6;border-radius:20px;padding:4px 8px;display:inline-block;align-self:flex-start}
+.final-notice{border:1px solid #66886e;border-radius:10px;padding:12px;background:#fff;color:#205b3a;font-size:14px;line-height:1.4}
+.final-notice button{margin-top:6px}.final-notice p{margin-top:5px;font-size:13px}.final-error{border-color:#a12d2d;color:#a12d2d}
+.final-shell .p4-nav{margin-top:auto}.phone.phase4.final-native>.p4-nav{position:sticky;bottom:0;z-index:3;box-shadow:0 -2px 7px #345a4510}
+.p4-primary{border:2px solid #205b3a;box-shadow:0 3px 0 #153d28}
+.hit.primary-hit{outline:2px solid #a77b42;outline-offset:1px;border-radius:8px}
+.adaptive-help .final-primary{outline:3px solid #a77b42;outline-offset:3px}
+:root[data-contrast=high] .final-native{background:#fff;color:#000}
+:root[data-contrast=high] .final-native h1,:root[data-contrast=high] .final-native h2,:root[data-contrast=high] .final-native strong,:root[data-contrast=high] .final-native p{color:#000}
+:root[data-contrast=high] .final-card,:root[data-contrast=high] .final-secondary,:root[data-contrast=high] .final-choice,:root[data-contrast=high] .final-grid button{border:2px solid #000}
+:root[data-contrast=high] .final-primary,:root[data-contrast=high] .final-choice[aria-pressed=true]{background:#000!important;color:#fff!important}

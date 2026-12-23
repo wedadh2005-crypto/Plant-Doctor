@@ -6,8 +6,9 @@
   "scripts": {
     "dev": "vite",
     "build": "vite build",
-    "lint": "oxlint",
-    "preview": "vite preview"
+    "lint": "oxlint src tests",
+    "preview": "vite preview",
+    "test": "node --test tests/unit.test.js"
   },
   "dependencies": {
     "firebase": "^13.4.0",

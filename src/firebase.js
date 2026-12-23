@@ -24,7 +24,7 @@ export async function connectFirebase() {
   return signInPromise;
 }
 
-import { collection, addDoc, getDocs, serverTimestamp } from "firebase/firestore";
+import { collection, addDoc, getDocs, doc, deleteDoc, serverTimestamp } from "firebase/firestore";
 
 export async function savePlant(plant) {
   const user = await connectFirebase();
@@ -49,4 +49,9 @@ export async function loadPlants() {
     ...doc.data(),
     id: doc.id
   }));
+}
+export async function deletePlant(id) {
+  if (typeof id !== 'string' || !id || id.includes('/')) throw new Error('Invalid plant ID');
+  const user = await connectFirebase();
+  await deleteDoc(doc(db, 'users', user.uid, 'plants', id));
 }
